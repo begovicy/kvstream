@@ -41,7 +41,7 @@ Single attention query, head dimension 64, 65,536 synthetic key/value rows; thre
 
 Quantized KV payload is 73.4375% smaller, including per-row scales. Across all twelve benchmark cases, dense streaming differs from the dense reference by at most 1.30e-16 absolute output component error. INT8 maximum component error is at most 1.98e-4 on these bounded synthetic inputs.
 
-The streaming implementations are **slower** than the dense reference at the largest tested context. This is a memory tradeoff, not a speedup claim. The payload calculation does not measure process RSS or peak allocation during cache construction. No trained model integration, GPU kernel, production throughput, model quality retention or novelty claim.
+The streaming implementations are **slower** than the dense reference at the largest tested context. This is a memory tradeoff, not a speedup claim. The payload calculation does not measure process RSS or peak allocation during cache construction. This CPU experiment does not establish trained-model quality, GPU performance, production throughput or novelty. See the separate WebGPU experiment below.
 
 ## Architecture
 
@@ -50,3 +50,11 @@ For a block with scores s and values v, maintain its maximum m, denominator l = 
 [Mathematical details, benchmark protocol and limitations](docs/method.md).
 
 MIT license.
+
+## Hardware-backed WebGPU compute workbench
+
+The separate browser backend runs a two-dispatch FP32 attention kernel on a real WebGPU adapter, validates against a double-precision JavaScript reference and exports measurements. On the local non-fallback NVIDIA Blackwell adapter at 65,536 tokens, the recorded medians were 32.8 ms for the JavaScript reference and 3.3 ms for GPU dispatch plus readback, excluding setup/upload. Maximum output component error was 4.27e-9. These timings are not comparisons against the Rust implementation or end-to-end model inference.
+
+![Actual running GPU experiment](docs/gpu-workbench.png)
+
+[Launch instructions, benchmark method and limits](docs/gpu.md) · [Raw results](docs/gpu-benchmark.json) · [GIF](docs/gpu-workbench.gif) · [MP4](docs/gpu-workbench.mp4)
