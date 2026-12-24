@@ -1,0 +1,12 @@
+[package]
+name = "kvstream"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+description = "Inspectable CPU streaming attention and quantized KV cache experiments"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
